@@ -1,99 +1,178 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>家庭書櫃</title>
-<meta name="claude:search" content="家庭共用書櫃：抹抹與 Joy 各自整理讀墨電子書清單，以彩色書封牆瀏覽、搜尋、隨機抽書，抹抹與 Joy 各有獨立書架頁面，新增時輸入幾個字就會跳出完整書名供點選，並提醒重複書。類似家庭藏書清單或共享書單。">
+<meta name="claude:search" content="抹抹與 Joy 的家庭書櫃，奶油米色搭配鼠尾草綠的溫暖書房風格。有各自的書櫃頁、兩人都有的共同書櫃、本月新購入專區，可搜尋與隨機抽書，新增時輸入幾個字就能選書。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#efe3cf;--card:#f8f0e2;--ink:#4a3626;--mute:#8c7561;--line:#d9c6a8;--acc:#a8683f;--onacc:#fff8ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a2119;--card:#35291f;--ink:#f0e2cc;--mute:#b09a82;--line:#4d3f31;--acc:#d4915f;--onacc:#2a2119}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#2a2119;--card:#35291f;--ink:#f0e2cc;--mute:#b09a82;--line:#4d3f31;--acc:#d4915f;--onacc:#2a2119}
+:root{--bg:#f9f1e3;--card:#fcfaf5;--ink:#4a3524;--mute:#8d7b68;--line:#eadfcb;--green:#62805f;--greenbg:#e4e8d6;color-scheme:light;box-sizing:border-box}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg) radial-gradient(rgba(120,90,50,.09) 1px,transparent 1px) 0 0/14px 14px;color:var(--ink);font:16px/1.5 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:16px 16px 96px;max-width:720px;margin:0 auto}
-h1{font-size:24px;margin:4px 0 2px;color:var(--acc);letter-spacing:.04em}.sub{color:var(--mute);font-size:14px;margin:0 0 12px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
-.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 15px;font:inherit;font-size:14px;cursor:pointer;transition:background .15s}
-.chip.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
-input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 14px;width:100%}
-textarea{min-height:130px}
-.btn{border:1px solid var(--acc);border-radius:14px;padding:10px 18px;font:inherit;background:var(--acc);color:var(--onacc);cursor:pointer;box-shadow:0 2px 6px rgba(120,80,40,.2)}
-.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;margin-top:14px}
-.book{cursor:pointer;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
-.cover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;color:#fff;padding:10px 8px 8px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:2px 4px 10px rgba(90,60,30,.28);position:relative;overflow:hidden;word-break:break-all}
-.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:rgba(0,0,0,.22)}
-.cover b{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.cover i{font-style:normal;font-size:11px;opacity:.85}
-.big .cover{width:140px;font-size:120%}
-.who{font-size:12px;color:var(--mute);margin-top:4px}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));box-shadow:0 4px 14px rgba(0,0,0,.3);border-radius:999px;padding:14px 20px}
-#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--ink);font:16px/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;position:fixed;top:0;bottom:0;left:0;right:0;width:min(100%,720px);margin:0 auto;display:flex;flex-direction:column;-webkit-text-size-adjust:100%;-webkit-touch-callout:none}
+#top{flex:none;position:relative;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px 10px;background:var(--bg);z-index:3}
+#scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:4px 18px 130px}
+.serif{font-family:"Noto Serif TC","Source Han Serif TC","Songti TC","STSong","PMingLiU",serif}
+.leaf{position:absolute;top:-6px;right:0;width:190px;pointer-events:none;opacity:.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-top:6px;position:relative}
+.head h1{font-size:30px;margin:0;letter-spacing:.06em}
+.acts{display:flex;gap:16px}
+.act{background:none;border:0;color:var(--ink);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:4px 0}
+.hero{display:flex;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 8px 24px rgba(120,90,50,.1);position:relative}
+.hero .tx{flex:1;padding:22px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.hero h2{margin:0;font-size:23px}
+.hero .sb{font-weight:600;font-size:14px}
+.hero .ct{color:var(--green);font-size:13px;letter-spacing:.12em}
+.hero svg{width:42%;min-width:140px;display:block}
+input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 16px;width:100%}
+.gh{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font-weight:700;font-size:17px}
+.gh i{width:5px;height:22px;background:var(--green);border-radius:3px}
+.gh span{color:var(--mute);font-weight:500}
+.item{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:12px;color:inherit;font:inherit;cursor:pointer;box-shadow:0 2px 8px rgba(120,90,50,.06)}
+.spine{flex:none;width:22px;height:62px;border-radius:3px;position:relative;box-shadow:inset -3px 0 0 rgba(0,0,0,.14)}
+.spine::before,.spine::after{content:"";position:absolute;left:3px;right:3px;height:2px;background:rgba(255,255,255,.55)}
+.spine::before{top:8px}.spine::after{bottom:8px}
+.rb{flex:1;min-width:0}
+.rt{font-size:18px;font-weight:700;line-height:1.35}
+.ra{font-size:14px;color:var(--mute);font-weight:600;margin-top:2px}
+.rr{flex:none;color:var(--green);font-size:16px;font-weight:600}
+.tag{display:inline-block;margin-left:8px;padding:0 9px;border-radius:999px;background:var(--greenbg);color:var(--green);font:600 12px/20px "PingFang TC","Noto Sans TC",sans-serif;vertical-align:middle}
+.grip{flex:none;font-size:26px;line-height:1;color:var(--mute);padding:8px 2px 8px 10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.grp.over{outline:2px dashed var(--green);outline-offset:4px;border-radius:20px;background:rgba(98,128,95,.07)}
+.drop{color:var(--mute);text-align:center;padding:14px;border:1.5px dashed var(--line);border-radius:18px;margin-bottom:12px;font-size:14px}
+.empty,.foot{color:var(--mute);text-align:center;padding:34px 0;font-size:14px}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(92%,680px);display:flex;gap:2px;background:rgba(252,250,245,.97);border:1px solid var(--line);border-radius:32px;padding:7px;box-shadow:0 6px 22px rgba(90,60,30,.18);z-index:4}
+.tab{flex:1;background:none;border:0;border-radius:24px;padding:8px 2px 6px;color:var(--mute);font:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.tab.on{background:var(--greenbg);color:var(--green);font-weight:700}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#sheet{position:fixed;inset:0;background:rgba(60,40,20,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 #sheet.open{display:flex}
-.panel{background:var(--bg);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px))}
-.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
-.empty{color:var(--mute);text-align:center;padding:40px 0}
-.shelf{text-align:left;cursor:pointer;color:inherit;font:inherit;margin:0;flex:1;min-width:140px}
-.shelf b{font-size:18px;color:var(--acc)}
-.strip{display:flex;gap:4px;margin-top:8px}.strip i{width:14px;height:20px;border-radius:2px}
-#shelves{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+.panel h2{margin:10px 0 2px}
+.sub{color:var(--mute);font-size:14px}
+.btn{border:1px solid var(--green);border-radius:16px;padding:10px 18px;font:inherit;font-weight:600;background:var(--green);color:#fffaf0;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:14px;margin:10px 0;color:inherit}
+.cover{width:130px;aspect-ratio:2/3;border-radius:3px 10px 10px 3px;color:#fff;padding:12px 10px 10px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:3px 5px 12px rgba(90,60,30,.3);position:relative;overflow:hidden;word-break:break-all}
+.cover::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:rgba(0,0,0,.2)}
+.cover b{font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.cover i{font-style:normal;font-size:11px;opacity:.85}
 </style></head><body>
-<div id="top"></div>
-<p class="sub" id="sub"></p>
-<div id="shelves"></div>
-<div class="row"><input id="q" placeholder="搜尋書名或作者" style="flex:1;min-width:140px"><select id="cat" style="width:auto"></select><button class="chip" id="rnd">🎲 隨機</button></div>
-<div class="grid" id="grid"></div>
-<button class="btn fab" id="add">＋ 新增書籍</button>
+<div id="top"><svg class="leaf" viewBox="0 0 230 150" aria-hidden="true"><path d="M232 18C200 36 160 58 104 96" stroke="#b9a483" stroke-width="3" fill="none" stroke-linecap="round"/><g fill="#cfd8ad"><ellipse cx="170" cy="52" rx="30" ry="14" transform="rotate(-28 170 52)"/><ellipse cx="146" cy="74" rx="26" ry="12" transform="rotate(32 146 74)"/><ellipse cx="204" cy="38" rx="22" ry="10" transform="rotate(-35 204 38)"/><ellipse cx="116" cy="88" rx="22" ry="10" transform="rotate(-20 116 88)"/></g></svg>
+<div class="head"><h1 class="serif" id="ttl"></h1><div class="acts" id="acts"></div></div>
+<div style="margin-top:12px"><input id="q" placeholder="搜尋書名或作者"></div></div>
+<div id="scroll"><div class="hero"><div class="tx"><h2 class="serif" id="h2"></h2><div class="sb" id="hsb"></div><div class="ct" id="hct"></div></div>
+<svg viewBox="0 0 170 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="170" height="150" fill="#f4e7c5"/><rect y="120" width="170" height="30" fill="#ead7a6"/><g fill="#7fa56a"><ellipse cx="30" cy="22" rx="5" ry="22"/><ellipse cx="42" cy="18" rx="4" ry="18"/><ellipse cx="140" cy="20" rx="5" ry="22"/><ellipse cx="152" cy="24" rx="4" ry="16"/></g><path d="M16 118h30l-5 24H21z" fill="#b8693f"/><g fill="#6f9a5e"><ellipse cx="31" cy="98" rx="9" ry="20" transform="rotate(-18 31 98)"/><ellipse cx="40" cy="96" rx="8" ry="18" transform="rotate(22 40 96)"/><ellipse cx="24" cy="104" rx="6" ry="14" transform="rotate(-42 24 104)"/></g><path d="M126 118h30l-5 24h-20z" fill="#b8693f"/><g fill="#6f9a5e"><ellipse cx="141" cy="98" rx="9" ry="20" transform="rotate(18 141 98)"/><ellipse cx="132" cy="100" rx="7" ry="16" transform="rotate(-24 132 100)"/><ellipse cx="150" cy="104" rx="6" ry="14" transform="rotate(40 150 104)"/></g><rect x="56" y="34" width="58" height="98" rx="3" fill="#8b5a34"/><rect x="61" y="39" width="48" height="88" fill="#6b4226"/><g fill="#8b5a34"><rect x="61" y="66" width="48" height="3"/><rect x="61" y="96" width="48" height="3"/></g><rect x="64" y="47" width="5" height="19" fill="#5b7fa8"/><rect x="70" y="50" width="5" height="16" fill="#c9a24a"/><rect x="76" y="46" width="5" height="20" fill="#a14a4a"/><rect x="82" y="49" width="6" height="17" fill="#7d9a68"/><rect x="90" y="47" width="5" height="19" fill="#d9c9a3"/><rect x="64" y="76" width="6" height="20" fill="#7d9a68"/><rect x="71" y="79" width="5" height="17" fill="#a14a4a"/><rect x="77" y="75" width="6" height="21" fill="#5b7fa8"/><rect x="85" y="78" width="5" height="18" fill="#c9a24a"/><rect x="64" y="106" width="5" height="20" fill="#c9a24a"/><rect x="71" y="109" width="6" height="17" fill="#5b7fa8"/><rect x="79" y="105" width="5" height="21" fill="#d9c9a3"/></svg></div>
+<div id="list"></div></div>
+<nav class="tabs" id="tabs"></nav>
 <div id="sheet"><div class="panel" id="panel"></div></div>
 <script>
-const M=[{id:"momo",name:"抹抹"},{id:"joy",name:"Joy"}],CATS=["小說","親子","理財","心理","生活","知識","其他"],COLORS=["#b5654a","#7d8f69","#b0843a","#8a6a52","#6f8a87","#a8788a","#7b7f9e","#9a7b4f"];
-let cat="全部",books=[],db=null,sample=null,local=false;
+const ME=[{id:"momo",name:"抹抹"},{id:"joy",name:"Joy"}],CATS=["推理懸疑","奇幻科幻","恐怖驚悚","文學小說","古典名著","網路輕小說","散文生活","親子教養","心理成長","知識非小說","其他"],COLORS=["#b5654a","#7d8f69","#b0843a","#8a6a52","#6f8a87","#a8788a","#7b7f9e","#9a7b4f"];
+const TABS=[["home","書櫃",'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],["momo","抹抹",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'],["joy","Joy",'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'],["shared","共同",'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>'],["new","新書",'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6L3.3 9.3l6.1-.7z"/>']];
+const d0=new Date(),MONTH=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0"),KEY="books-v4";
+let books=[],db=null,sample=null,local=false,armed=false;
+const SEED=[{"author": "布蘭登·山德森", "category": "奇幻科幻", "id": "momo-01", "owner": "抹抹", "t": 1797852500000, "title": "迷霧之子首部曲：最後帝國"}, {"author": "蘇珊·柯林斯", "category": "奇幻科幻", "id": "momo-02", "owner": "抹抹", "t": 1797852499999, "title": "飢餓遊戲前傳：黎明收割"}, {"author": "", "bought": "2026-12", "category": "文學小說", "id": "momo-03", "owner": "抹抹", "t": 1797852499998, "title": "花衣吹笛手"}, {"author": "", "category": "文學小說", "id": "momo-04", "owner": "抹抹", "t": 1797852499997, "title": "寫信的人"}, {"author": "しろやぎ秋吾", "category": "親子教養", "id": "momo-05", "owner": "抹抹", "t": 1797852499996, "title": "我的孩子不會是霸凌者"}, {"author": "しろやぎ秋吾", "category": "親子教養", "id": "momo-06", "owner": "抹抹", "t": 1797852499995, "title": "我的孩子是霸凌者"}, {"author": "BTS", "category": "知識非小說", "id": "momo-07", "owner": "抹抹", "t": 1797852499994, "title": "BEYOND THE STORY：10-YEAR RECORD OF BTS"}, {"author": "賈桂琳·哈普曼", "bought": "2026-12", "category": "文學小說", "id": "momo-08", "owner": "抹抹", "t": 1797852499993, "title": "對男人一無所知的我"}, {"author": "乙一", "bought": "2026-12", "category": "恐怖驚悚", "id": "momo-09", "owner": "抹抹", "t": 1797852499992, "title": "ZOO【經典回歸版】"}, {"author": "布蘭登·山德森", "bought": "2026-12", "category": "奇幻科幻", "id": "momo-10", "owner": "抹抹", "t": 1797852499991, "title": "迷霧之子終部曲：永世英雄"}, {"author": "布蘭登·山德森", "bought": "2026-12", "category": "奇幻科幻", "id": "momo-11", "owner": "抹抹", "t": 1797852499990, "title": "迷霧之子二部曲：昇華之井"}, {"author": "洪倪", "bought": "2026-12", "category": "文學小說", "id": "momo-12", "owner": "抹抹", "t": 1797852499989, "title": "賣瓜的人"}, {"author": "內維爾·舒特", "bought": "2026-12", "category": "奇幻科幻", "id": "momo-13", "owner": "抹抹", "t": 1797852499988, "title": "世界就是這樣結束的"}, {"author": "泰勒·詹金斯·瑞德", "bought": "2026-12", "category": "文學小說", "id": "momo-14", "owner": "抹抹", "t": 1797852499987, "title": "銀幕女神的七個新郎"}, {"author": "", "bought": "2026-12", "category": "文學小說", "id": "momo-15", "owner": "抹抹", "t": 1797852499986, "title": "婚禮之徒"}, {"author": "葉真中顯", "bought": "2026-12", "category": "推理懸疑", "id": "momo-16", "owner": "抹抹", "t": 1797852499985, "title": "鼓動【燎原星火版】"}, {"author": "夏川草介", "bought": "2026-12", "category": "文學小說", "id": "momo-17", "owner": "抹抹", "t": 1797852499984, "title": "史賓諾莎診療室"}, {"author": "陳浩基", "bought": "2026-12", "category": "推理懸疑", "id": "momo-18", "owner": "抹抹", "t": 1797852499983, "title": "山羊獰笑的剎那"}, {"author": "卡勒布·卡爾", "bought": "2026-12", "category": "推理懸疑", "id": "momo-19", "owner": "抹抹", "t": 1797852499982, "title": "精神病學家"}, {"author": "娜歐蜜·諾維克", "bought": "2026-12", "category": "奇幻科幻", "id": "momo-20", "owner": "抹抹", "t": 1797852499981, "title": "盤根之森"}, {"author": "", "bought": "2026-12", "category": "恐怖驚悚", "id": "momo-21", "owner": "抹抹", "t": 1797852499980, "title": "那些精神病房的怪奇現象"}, {"author": "克萊兒·吉根", "bought": "2026-12", "category": "文學小說", "id": "momo-22", "owner": "抹抹", "t": 1797852499979, "title": "夏日悄悄話"}, {"author": "", "bought": "2026-12", "category": "知識非小說", "id": "momo-23", "owner": "抹抹", "t": 1797852499978, "title": "再生"}, {"author": "戴伸峰", "bought": "2026-12", "category": "知識非小說", "id": "momo-24", "owner": "抹抹", "t": 1797852499977, "title": "罪、罪犯與他們的產地"}, {"author": "三浦紫苑", "category": "散文生活", "id": "joy-01", "owner": "Joy", "t": 1797852400099, "title": "不小心就喜歡上了！"}, {"author": "", "category": "恐怖驚悚", "id": "joy-02", "owner": "Joy", "t": 1797852400098, "title": "營繕師異譚"}, {"author": "", "category": "心理成長", "id": "joy-03", "owner": "Joy", "t": 1797852400097, "title": "《努力是癮》書粉試讀"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-04", "owner": "Joy", "t": 1797852400096, "title": "住那個家的四個女人"}, {"author": "小川糸", "category": "散文生活", "id": "joy-05", "owner": "Joy", "t": 1797852400095, "title": "超簡單熱壓三明治"}, {"author": "八木澤里志", "category": "文學小說", "id": "joy-06", "owner": "Joy", "t": 1797852400094, "title": "在森崎書店的日子"}, {"author": "Katarina Bivald", "category": "文學小說", "id": "joy-07", "owner": "Joy", "t": 1797852400093, "title": "歡迎入住，廢柴人生旅館"}, {"author": "小川糸", "category": "文學小說", "id": "joy-08", "owner": "Joy", "t": 1797852400092, "title": "山茶花文具店"}, {"author": "小川糸", "category": "文學小說", "id": "joy-09", "owner": "Joy", "t": 1797852400091, "title": "再見了，過去的我"}, {"author": "史蒂夫·卡瓦納", "category": "推理懸疑", "id": "joy-10", "owner": "Joy", "t": 1797852400090, "title": "艾迪·弗林系列"}, {"author": "乙一", "category": "恐怖驚悚", "id": "joy-11", "owner": "Joy", "t": 1797852400089, "title": "白井小姐"}, {"author": "娜歐蜜·諾維克", "bought": "2026-12", "category": "奇幻科幻", "id": "joy-12", "owner": "Joy", "t": 1797852400088, "title": "盤根之森"}, {"author": "東野圭吾", "bought": "2026-12", "category": "推理懸疑", "id": "joy-13", "owner": "Joy", "t": 1797852400087, "title": "流星之絆（經典回歸版）"}, {"author": "羅貫中", "bought": "2026-12", "category": "古典名著", "id": "joy-14", "owner": "Joy", "t": 1797852400086, "title": "三國演義"}, {"author": "吳承恩", "bought": "2026-12", "category": "古典名著", "id": "joy-15", "owner": "Joy", "t": 1797852400085, "title": "西遊記"}, {"author": "曹雪芹", "bought": "2026-12", "category": "古典名著", "id": "joy-16", "owner": "Joy", "t": 1797852400084, "title": "紅樓夢"}, {"author": "維特多·沙博爾夫斯基", "bought": "2026-12", "category": "知識非小說", "id": "joy-17", "owner": "Joy", "t": 1797852400083, "title": "獨裁者的廚師"}, {"author": "Charlie N. Holmberg", "category": "奇幻科幻", "id": "joy-18", "owner": "Joy", "t": 1797852400082, "title": "破咒師系列"}, {"author": "方丈貴惠", "category": "推理懸疑", "id": "joy-19", "owner": "Joy", "t": 1797852400081, "title": "不適合少女的完全犯罪"}, {"author": "安迪·威爾", "category": "奇幻科幻", "id": "joy-20", "owner": "Joy", "t": 1797852400080, "title": "極限返航"}, {"author": "有川浩", "category": "文學小說", "id": "joy-21", "owner": "Joy", "t": 1797852400079, "title": "旅貓日記"}, {"author": "", "category": "網路輕小說", "id": "joy-22", "owner": "Joy", "t": 1797852400078, "title": "因為遺言暫時延後去死"}, {"author": "有川浩", "bought": "2026-12", "category": "文學小說", "id": "joy-23", "owner": "Joy", "t": 1797852400077, "title": "貓咪的最後時光"}, {"author": "", "category": "推理懸疑", "id": "joy-24", "owner": "Joy", "t": 1797852400076, "title": "Cozy Boys：居酒屋消失之謎"}, {"author": "sing N song", "category": "網路輕小說", "id": "joy-25", "owner": "Joy", "t": 1797852400075, "title": "全知讀者視角"}, {"author": "Henry H. Neff", "category": "奇幻科幻", "id": "joy-26", "owner": "Joy", "t": 1797852400074, "title": "我的工作是惡魔"}, {"author": "夏川草介", "category": "文學小說", "id": "joy-27", "owner": "Joy", "t": 1797852400073, "title": "史賓諾莎診療室"}, {"author": "阿部智里", "category": "奇幻科幻", "id": "joy-28", "owner": "Joy", "t": 1797852400072, "title": "八咫烏【四冊精華試讀本】"}, {"author": "", "category": "文學小說", "id": "joy-29", "owner": "Joy", "t": 1797852400071, "title": "鯨"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-30", "owner": "Joy", "t": 1797852400070, "title": "多田便利軒"}, {"author": "J.K.羅琳", "category": "奇幻科幻", "id": "joy-31", "owner": "Joy", "t": 1797852400069, "title": "哈利波特（附贈書卡圖版）"}, {"author": "法蘭克·薛慶", "category": "奇幻科幻", "id": "joy-32", "owner": "Joy", "t": 1797852400068, "title": "群"}, {"author": "小川糸", "category": "文學小說", "id": "joy-33", "owner": "Joy", "t": 1797852400067, "title": "緞帶"}, {"author": "法蘭克·薛慶", "category": "奇幻科幻", "id": "joy-34", "owner": "Joy", "t": 1797852400066, "title": "海，另一個未知的宇宙"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-35", "owner": "Joy", "t": 1797852400065, "title": "沒有愛的世界"}, {"author": "山崎豐子", "category": "文學小說", "id": "joy-36", "owner": "Joy", "t": 1797852400064, "title": "白色巨塔（三冊合集）"}, {"author": "", "category": "文學小說", "id": "joy-37", "owner": "Joy", "t": 1797852400063, "title": "小偷家族"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-38", "owner": "Joy", "t": 1797852400062, "title": "你是北極星"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-39", "owner": "Joy", "t": 1797852400061, "title": "天國旅行"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-40", "owner": "Joy", "t": 1797852400060, "title": "編舟記"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-41", "owner": "Joy", "t": 1797852400059, "title": "哪啊哪啊～神去村 夜話"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-42", "owner": "Joy", "t": 1797852400058, "title": "哪啊哪啊～神去村"}, {"author": "伊坂幸太郎", "category": "推理懸疑", "id": "joy-43", "owner": "Joy", "t": 1797852400057, "title": "殺手系列三部曲（經典回歸版・蚱蜢）"}, {"author": "伊坂幸太郎", "category": "推理懸疑", "id": "joy-44", "owner": "Joy", "t": 1797852400056, "title": "殺手系列三部曲（螳螂）"}, {"author": "宮部美幸", "category": "推理懸疑", "id": "joy-45", "owner": "Joy", "t": 1797852400055, "title": "所羅門的偽證（經典回歸版）"}, {"author": "", "category": "奇幻科幻", "id": "joy-46", "owner": "Joy", "t": 1797852400054, "title": "銘印之子"}, {"author": "布萊恩·麥克萊倫", "category": "奇幻科幻", "id": "joy-47", "owner": "Joy", "t": 1797852400053, "title": "火藥法師1 血之諾言 試讀本"}, {"author": "塔娜·法蘭琪", "category": "推理懸疑", "id": "joy-48", "owner": "Joy", "t": 1797852400052, "title": "都柏林凶案小隊"}, {"author": "池井戶潤", "category": "文學小說", "id": "joy-49", "owner": "Joy", "t": 1797852400051, "title": "民王"}, {"author": "池井戶潤", "category": "文學小說", "id": "joy-50", "owner": "Joy", "t": 1797852400050, "title": "我們的箱根驛傳"}, {"author": "吉田修一", "category": "文學小說", "id": "joy-51", "owner": "Joy", "t": 1797852400049, "title": "國寶"}, {"author": "高橋由太", "category": "文學小說", "id": "joy-52", "owner": "Joy", "t": 1797852400048, "title": "小貓料亭營業中（3）"}, {"author": "", "category": "網路輕小說", "id": "joy-53", "owner": "Joy", "t": 1797852400047, "title": "殺死惡女1（試讀本）"}, {"author": "", "category": "奇幻科幻", "id": "joy-54", "owner": "Joy", "t": 1797852400046, "title": "歌與獅子"}, {"author": "三浦紫苑", "category": "散文生活", "id": "joy-55", "owner": "Joy", "t": 1797852400045, "title": "就算屁股後也照睡不誤"}, {"author": "", "category": "網路輕小說", "id": "joy-56", "owner": "Joy", "t": 1797852400044, "title": "變成伯爵家的混混"}, {"author": "傑克·倫敦", "category": "古典名著", "id": "joy-57", "owner": "Joy", "t": 1797852400043, "title": "海狼"}, {"author": "笑獅拔劍", "category": "網路輕小說", "id": "joy-58", "owner": "Joy", "t": 1797852400042, "title": "笑獅拔劍作品試閱"}, {"author": "Barbara Demick", "bought": "2026-12", "category": "知識非小說", "id": "joy-59", "owner": "Joy", "t": 1797852400041, "title": "吃佛"}, {"author": "", "category": "網路輕小說", "id": "joy-60", "owner": "Joy", "t": 1797852400040, "title": "男配角罷工後會發生的事"}, {"author": "米澤穗信", "bought": "2026-12", "category": "推理懸疑", "id": "joy-61", "owner": "Joy", "t": 1797852400039, "title": "米澤屋書店"}, {"author": "", "category": "文學小說", "id": "joy-62", "owner": "Joy", "t": 1797852400038, "title": "我的完美葬禮"}, {"author": "三浦紫苑", "category": "文學小說", "id": "joy-63", "owner": "Joy", "t": 1797852400037, "title": "強風吹拂（二版）"}, {"author": "葉真中顯", "bought": "2026-12", "category": "推理懸疑", "id": "joy-64", "owner": "Joy", "t": 1797852400036, "title": "絕叫"}, {"author": "", "category": "網路輕小說", "id": "joy-65", "owner": "Joy", "t": 1797852400035, "title": "重生使用說明書"}, {"author": "", "category": "網路輕小說", "id": "joy-66", "owner": "Joy", "t": 1797852400034, "title": "滅亡後的世界"}, {"author": "艾莉芙·夏法克", "bought": "2026-12", "category": "文學小說", "id": "joy-67", "owner": "Joy", "t": 1797852400033, "title": "建築師的學徒"}, {"author": "", "category": "網路輕小說", "id": "joy-68", "owner": "Joy", "t": 1797852400032, "title": "殺死惡女"}, {"author": "傑克·倫敦", "bought": "2026-12", "category": "古典名著", "id": "joy-69", "owner": "Joy", "t": 1797852400031, "title": "野性的呼喚"}, {"author": "傑克·倫敦", "category": "古典名著", "id": "joy-70", "owner": "Joy", "t": 1797852400030, "title": "白牙"}, {"author": "", "category": "網路輕小說", "id": "joy-71", "owner": "Joy", "t": 1797852400029, "title": "PUZZLE"}, {"author": "布蘭特·威克斯", "category": "奇幻科幻", "id": "joy-72", "owner": "Joy", "t": 1797852400028, "title": "馭光者（1）黑稜鏡 試讀本"}, {"author": "布萊恩·斯塔夫利", "category": "奇幻科幻", "id": "joy-73", "owner": "Joy", "t": 1797852400027, "title": "未成形的王座：帝王之刃 試讀本"}];
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const norm=s=>s.replace(/[\s《》「」\-－:：]/g,"").toLowerCase();
 const color=t=>COLORS[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];
-const page=()=>M.find(m=>m.id===location.hash.slice(1));
-function cover(b){const c=el("div","cover");c.style.background=color(b.title);c.append(el("b",null,b.title),el("i",null,b.author||""));return c}
-function visible(){const pg=page(),q=$("q").value.trim().toLowerCase();return books.filter(b=>(!pg||b.owner===pg.name)&&(cat==="全部"||b.category===cat)&&(!q||(b.title+" "+(b.author||"")).toLowerCase().includes(q))).sort((a,b)=>b.t-a.t)}
+const route=()=>location.hash.slice(1)||"home";
+const me=()=>ME.find(m=>m.id===route());
+function base(){
+ const r=route(),m=me();
+ if(r==="shared"){const g=new Map();books.forEach(b=>{const k=norm(b.title);(g.get(k)||g.set(k,[]).get(k)).push(b)});
+  return [...g.values()].filter(a=>new Set(a.map(b=>b.owner)).size>1).map(a=>({b:a[0],label:[...new Set(a.map(b=>b.owner))].join("・")}))}
+ let a=books;if(m)a=a.filter(b=>b.owner===m.name);if(r==="new")a=a.filter(b=>b.bought===MONTH);
+ return a.map(b=>({b,label:m?"":b.owner}))}
+function items(){const q=$("q").value.trim().toLowerCase();return base().filter(x=>!q||(x.b.title+" "+(x.b.author||"")).toLowerCase().includes(q)).sort((a,b)=>b.b.t-a.b.t)}
+let editing=false,drag=null;
 function render(){
- const pg=page(),top=$("top");top.replaceChildren();
- if(pg){const k=el("button","chip","← 家庭書櫃");k.onclick=()=>{location.hash=""};top.append(k,el("h1",null,pg.name+"的書架"))}else top.append(el("h1",null,"📚 家庭書櫃"));
- $("sub").textContent=(pg?`共 ${books.filter(b=>b.owner===pg.name).length} 本`:`全家共 ${books.length} 本，點進書架可以整理自己的書`)+(local?"（單機版：新增的書只存在這個瀏覽器）":"");
- const sh=$("shelves");sh.replaceChildren();sh.style.display=pg?"none":"grid";
- if(!pg)M.forEach(m=>{const bs=books.filter(b=>b.owner===m.name),w=el("button","note shelf");w.append(el("b",null,m.name+"的書架"),el("div","who",bs.length+" 本"));const t=el("div","strip");bs.slice(0,6).forEach(b=>{const i=el("i");i.style.background=color(b.title);t.append(i)});w.append(t);w.onclick=()=>{location.hash=m.id};sh.append(w)});
- $("add").style.display=pg?"":"none";
- const s=$("cat");if(!s.options.length){["全部",...CATS].forEach(c=>s.add(new Option(c,c)));s.onchange=()=>{cat=s.value;render()}}
- const g=$("grid");g.replaceChildren();const list=visible();
- if(!list.length){g.append(el("div","empty",pg?"書架還是空的，按右下角新增吧":"還沒有符合的書"));return}
- list.forEach(b=>{const w=el("button","book");w.append(cover(b));if(!pg)w.append(el("div","who",b.owner));w.onclick=()=>detail(b);g.append(w)})}
+ const r=route(),m=me(),n=base().length;
+ if(!m)editing=false;
+ $("ttl").textContent=m?m.name+"的書櫃":{shared:"共同書櫃",new:"本月新書"}[r]||"書櫃";
+ const T=m?[m.name+"的書房","整理屬於自己的書架"]:r==="shared"?["共同書櫃","兩個人都有的書，借一本就夠了"]:r==="new"?["本月新購入",MONTH.replace("-"," 年 ")+" 月剛進書架"]:["家庭書櫃","抹抹和 Joy 的藏書都在這裡"];
+ $("h2").textContent=T[0];$("hsb").textContent=T[1];$("hct").textContent=n+"　本書在架上";
+ const a=$("acts");a.replaceChildren();
+ if(!editing){const rb=el("button","act","🎲 隨機");rb.onclick=()=>{const l=items();if(l.length)detail(l[Math.floor(Math.random()*l.length)])};a.append(rb)}
+ if(m){const eb=el("button","act",editing?"完成":"✎ 整理");eb.onclick=()=>{editing=!editing;render()};a.append(eb);
+  if(!editing){const ab=el("button","act","＋ 新增");ab.onclick=addSheet;a.append(ab)}}
+ const tb=$("tabs");tb.replaceChildren();
+ TABS.forEach(([id,lb,ic])=>{const b=el("button","tab"+(id===r?" on":""));b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ic+"</svg>";b.append(el("span",null,lb));b.onclick=()=>{location.hash=id};tb.append(b)});
+ const L=items(),lst=$("list");lst.replaceChildren();
+ if(editing)lst.append(el("div","note","整理模式：按住書右側的 ⠿ 拖到想放的類型，放開就完成。"));
+ else if(!L.length)lst.append(el("div","empty",r==="shared"?"目前沒有兩個人都有的書":r==="new"?"這個月還沒有新書，點開書籍可以標記":"還沒有符合的書"));
+ const by={};L.forEach(x=>{const c=CATS.includes(x.b.category)?x.b.category:"其他";(by[c]=by[c]||[]).push(x)});
+ CATS.forEach(c=>{if(!by[c]&&!editing)return;
+  const gw=el("div","grp");gw.dataset.cat=c;
+  const g=el("div","gh");g.append(el("i"),el("b",null,c),el("span",null,String((by[c]||[]).length)));gw.append(g);
+  (by[c]||[]).forEach(x=>{const w=el(editing?"div":"button","item"),sp=el("div","spine");sp.style.background=color(x.b.title);
+   const bd=el("div","rb"),t=el("div","rt serif","《"+x.b.title+"》");
+   if(x.b.bought===MONTH&&r!=="new")t.append(el("span","tag","本月新書"));
+   bd.append(t,el("div","ra",x.b.author||"　"));w.append(sp,bd);
+   if(x.label)w.append(el("div","rr serif",x.label));
+   if(editing){const h=el("div","grip","⠿");h.onpointerdown=e=>startDrag(e,x,w);h.onpointermove=moveDrag;h.onpointerup=endDrag;h.onpointercancel=cancelDrag;w.append(h)}
+   else w.onclick=()=>detail(x);
+   gw.append(w)});
+  if(editing&&!by[c])gw.append(el("div","drop","拖到這裡"));
+  lst.append(gw)});
+ if(SEED)lst.append(el("div","foot","單機版：書單是匯出當下的內容，新增或刪除只會存在這個瀏覽器。"))}
+function startDrag(e,x,w){
+ e.preventDefault();
+ const r=w.getBoundingClientRect(),cl=w.cloneNode(true);
+ cl.style.cssText="position:fixed;left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;z-index:20;pointer-events:none;opacity:.92;box-shadow:0 10px 28px rgba(60,40,20,.35)";
+ document.body.append(cl);w.style.opacity=".3";
+ drag={x,w,cl,dx:e.clientX-r.left,dy:e.clientY-r.top,px:e.clientX,py:e.clientY,over:null,raf:0};
+ try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}
+ tick()}
+function moveDrag(e){if(drag){drag.px=e.clientX;drag.py=e.clientY}}
+function tick(){
+ if(!drag)return;const d=drag,s=$("scroll"),b=s.getBoundingClientRect();
+ if(d.py<b.top+60)s.scrollTop-=12;else if(d.py>b.bottom-120)s.scrollTop+=12;
+ d.cl.style.left=(d.px-d.dx)+"px";d.cl.style.top=(d.py-d.dy)+"px";
+ const t=document.elementFromPoint(d.px,d.py),g=t&&t.closest?t.closest(".grp"):null;
+ if(g!==d.over){if(d.over)d.over.classList.remove("over");if(g)g.classList.add("over");d.over=g}
+ d.raf=requestAnimationFrame(tick)}
+async function endDrag(){
+ const d=drag;if(!d)return;drag=null;cancelAnimationFrame(d.raf);d.cl.remove();
+ const c=d.over&&d.over.dataset.cat;
+ if(c&&c!==d.x.b.category)await setCat(d.x.b,c);else render()}
+function cancelDrag(){const d=drag;if(!d)return;drag=null;cancelAnimationFrame(d.raf);d.cl.remove();render()}
+async function setCat(b,c){if(local){b.category=c;save()}else await db.doc("books/"+b.id).update({category:c});render()}
 function open(){$("sheet").classList.add("open")}
 function close(){$("sheet").classList.remove("open")}
 $("sheet").onclick=e=>{if(e.target.id==="sheet")close()};
-function detail(b){
- const p=$("panel"),pg=page();p.replaceChildren();const w=el("div","big");w.append(cover(b));
- p.append(w,el("h2",null,b.title),el("div","sub",[b.author,b.category].filter(Boolean).join("・")),el("div","note","擁有者："+b.owner+"。想借的話，請到讀墨用「家庭成員」功能找這本書。"));
- const r=el("div","row"),cp=el("button","btn","複製書名");
+function detail(x){
+ const b=x.b,m=me(),p=$("panel");p.replaceChildren();
+ const c=el("div","cover");c.style.background=color(b.title);c.append(el("b",null,b.title),el("i",null,b.author||""));
+ p.append(c,el("h2","serif","《"+b.title+"》"),el("div","sub",[b.author,b.category].filter(Boolean).join("・")),
+  el("div","note","擁有者："+(x.label||b.owner)+"。想借的話，請到讀墨用「家庭成員」功能找這本書。"));
+ if(m&&b.owner===m.name){const sl=el("select");CATS.forEach(c=>sl.add(new Option(c,c)));sl.value=CATS.includes(b.category)?b.category:"其他";sl.onchange=async()=>{await setCat(b,sl.value);close()};const lb=el("div","sub","更改分類");lb.style.marginTop="12px";p.append(lb,sl)}
+ const r=el("div","btns"),cp=el("button","btn","複製書名");
  cp.onclick=async()=>{try{await navigator.clipboard.writeText(b.title);cp.textContent="已複製 ✓"}catch(e){cp.textContent="請長按書名複製"}};r.append(cp);
- if(pg&&b.owner===pg.name){const d=el("button","btn alt","刪除");d.onclick=()=>{d.textContent="再按一次確認刪除";d.onclick=async()=>{await remove(b);close()}};r.append(d)}
- const c=el("button","btn alt","關閉");c.onclick=close;r.append(c);p.append(r);open()}
+ if(m&&b.owner===m.name){
+  const nw=el("button","btn alt",b.bought===MONTH?"取消本月新書":"標為本月新書");nw.onclick=async()=>{await setNew(b);close()};r.append(nw);
+  const d=el("button","btn alt","刪除");d.onclick=()=>{d.textContent="再按一次確認刪除";d.onclick=async()=>{await remove(b);close()}};r.append(d)}
+ const k=el("button","btn alt","關閉");k.onclick=close;r.append(k);p.append(r);open()}
+async function setNew(b){const v=b.bought===MONTH?"":MONTH;if(local){b.bought=v;save()}else await db.doc("books/"+b.id).update({bought:v});render()}
 async function remove(b){if(local){books=books.filter(x=>x.id!==b.id);save()}else await db.doc("books/"+b.id).delete();render()}
-let armed=false;
 function addSheet(){
- const owner=page().name,p=$("panel");p.replaceChildren();
- const inp=el("input");inp.placeholder="輸入書名的幾個字，例如「原子」";inp.autocomplete="off";
- const sb=el("button","btn","搜尋"),line=el("div","row");inp.style.flex="1";line.append(inp,sb);
+ const owner=me().name,p=$("panel");p.replaceChildren();
+ const inp=el("input");inp.placeholder="輸入書名的幾個字，例如「原子」";inp.autocomplete="off";inp.style.flex="1";
+ const sb=el("button","btn","搜尋"),line=el("div","btns");line.append(inp,sb);
  const st=el("div","note");st.style.display="none";
  const box=el("div");box.style.cssText="display:grid;gap:8px;margin:8px 0";
  const pick=new Map();let cands=[],seq=0,timer;
  const go=el("button","btn","加入已選的書"),x=el("button","btn alt","取消");x.onclick=close;
- const r=el("div","row");r.append(go,x);
- p.append(el("h2",null,"新增到 "+owner+" 的書架"),line,st,box,r);open();inp.focus();
+ const r=el("div","btns");r.append(go,x);
+ p.append(el("h2","serif","新增到 "+owner+" 的書櫃"),el("div","sub","加入的書會自動標為本月新書"),line,st,box,r);open();inp.focus();
  const msg=t=>{st.style.display=t?"block":"none";st.textContent=t||""};
  function draw(){
   go.textContent="加入已選的書（"+pick.size+"）";box.replaceChildren();
   cands.forEach(c=>{
    const d=books.find(b=>norm(b.title)===norm(c.title)),k=norm(c.title),on=pick.has(k);
-   const w=el("button","note");w.style.cssText="text-align:left;width:100%;cursor:pointer;margin:0;color:inherit;font:inherit;font-size:15px";
-   w.style.borderColor=on?"var(--acc)":"var(--line)";
-   w.append(el("div",null,(on?"☑ ":"☐ ")+c.title),el("div","who",[c.author,c.category].filter(Boolean).join("・")+(d?"　⚠ "+d.owner+" 已經有這本了":"")));
+   const w=el("button","note");w.style.cssText="text-align:left;width:100%;cursor:pointer;margin:0;font:inherit;font-size:15px";
+   w.style.borderColor=on?"var(--green)":"var(--line)";
+   const t=el("div","serif",(on?"☑ ":"☐ ")+c.title);t.style.fontWeight="700";
+   w.append(t,el("div","sub",[c.author,c.category].filter(Boolean).join("・")+(d?"　⚠ "+d.owner+" 已經有這本了":"")));
    w.onclick=()=>{on?pick.delete(k):pick.set(k,c);draw()};box.append(w)})}
  function fb(q){const f=el("button","btn alt","直接用「"+q+"」當書名");f.style.cssText="display:block;margin-top:8px";
   f.onclick=()=>{const c={title:q,author:"",category:"其他"};cands=[c];pick.set(norm(q),c);draw();msg("")};st.append(f)}
@@ -112,23 +191,25 @@ function addSheet(){
   cands=res.map(c=>({title:c.title.trim(),author:String(c.author||""),category:CATS.includes(c.category)?c.category:"其他"}));
   draw();
   if(cands.length){msg("點選要加入的書，可以多選");return}
-  msg("找不到相符的書，換個關鍵字試試");
- fb(q)}
+  msg("找不到相符的書，換個關鍵字試試");fb(q)}
  const now=()=>{clearTimeout(timer);const q=inp.value.trim();if(q)find(q)};
  sb.onclick=now;inp.onkeydown=e=>{if(e.key==="Enter")now()};
  inp.oninput=()=>{clearTimeout(timer);const q=inp.value.trim();if(!q){seq++;cands=[];draw();msg("");return}if(armed)timer=setTimeout(()=>find(q),700)};
  go.onclick=async()=>{
   if(!pick.size){msg("請先點選要加入的書");return}
   go.disabled=true;const t0=Date.now();let i=0;
-  for(const c of pick.values()){const b={id:t0+"-"+i,title:c.title,author:c.author,category:c.category,owner,t:t0+i++};
+  for(const c of pick.values()){const b={id:t0+"-"+i,title:c.title,author:c.author,category:c.category,owner,bought:MONTH,t:t0+i++};
    if(local){books.push(b);save()}else await db.doc("books/"+b.id).set(b)}
   render();close()};
  draw()}
-$("add").onclick=addSheet;$("q").oninput=render;
-$("rnd").onclick=()=>{const l=visible();if(l.length)detail(l[Math.floor(Math.random()*l.length)])};
-addEventListener("hashchange",()=>{close();$("q").value="";cat="全部";$("cat").value="全部";render();scrollTo(0,0)});
-const SEED=[{"author": "布蘭登·山德森", "category": "小說", "id": "momo-01", "owner": "抹抹", "t": 1797852500000, "title": "迷霧之子首部曲：最後帝國"}, {"author": "蘇珊·柯林斯", "category": "小說", "id": "momo-02", "owner": "抹抹", "t": 1797852499999, "title": "飢餓遊戲前傳：黎明收割"}, {"author": "", "category": "小說", "id": "momo-03", "owner": "抹抹", "t": 1797852499998, "title": "花衣吹笛手"}, {"author": "", "category": "小說", "id": "momo-04", "owner": "抹抹", "t": 1797852499997, "title": "寫信的人"}, {"author": "しろやぎ秋吾", "category": "親子", "id": "momo-05", "owner": "抹抹", "t": 1797852499996, "title": "我的孩子不會是霸凌者"}, {"author": "しろやぎ秋吾", "category": "親子", "id": "momo-06", "owner": "抹抹", "t": 1797852499995, "title": "我的孩子是霸凌者"}, {"author": "BTS", "category": "其他", "id": "momo-07", "owner": "抹抹", "t": 1797852499994, "title": "BEYOND THE STORY：10-YEAR RECORD OF BTS"}, {"author": "賈桂琳·哈普曼", "category": "小說", "id": "momo-08", "owner": "抹抹", "t": 1797852499993, "title": "對男人一無所知的我"}, {"author": "乙一", "category": "小說", "id": "momo-09", "owner": "抹抹", "t": 1797852499992, "title": "ZOO【經典回歸版】"}, {"author": "布蘭登·山德森", "category": "小說", "id": "momo-10", "owner": "抹抹", "t": 1797852499991, "title": "迷霧之子終部曲：永世英雄"}, {"author": "布蘭登·山德森", "category": "小說", "id": "momo-11", "owner": "抹抹", "t": 1797852499990, "title": "迷霧之子二部曲：昇華之井"}, {"author": "洪倪", "category": "小說", "id": "momo-12", "owner": "抹抹", "t": 1797852499989, "title": "賣瓜的人"}, {"author": "內維爾·舒特", "category": "小說", "id": "momo-13", "owner": "抹抹", "t": 1797852499988, "title": "世界就是這樣結束的"}, {"author": "泰勒·詹金斯·瑞德", "category": "小說", "id": "momo-14", "owner": "抹抹", "t": 1797852499987, "title": "銀幕女神的七個新郎"}, {"author": "", "category": "小說", "id": "momo-15", "owner": "抹抹", "t": 1797852499986, "title": "婚禮之徒"}, {"author": "葉真中顯", "category": "小說", "id": "momo-16", "owner": "抹抹", "t": 1797852499985, "title": "鼓動【燎原星火版】"}, {"author": "夏川草介", "category": "小說", "id": "momo-17", "owner": "抹抹", "t": 1797852499984, "title": "史賓諾莎診療室"}, {"author": "陳浩基", "category": "小說", "id": "momo-18", "owner": "抹抹", "t": 1797852499983, "title": "山羊獰笑的剎那"}, {"author": "卡勒布·卡爾", "category": "小說", "id": "momo-19", "owner": "抹抹", "t": 1797852499982, "title": "精神病學家"}, {"author": "娜歐蜜·諾維克", "category": "小說", "id": "momo-20", "owner": "抹抹", "t": 1797852499981, "title": "盤根之森"}, {"author": "", "category": "小說", "id": "momo-21", "owner": "抹抹", "t": 1797852499980, "title": "那些精神病房的怪奇現象"}, {"author": "克萊兒·吉根", "category": "小說", "id": "momo-22", "owner": "抹抹", "t": 1797852499979, "title": "夏日悄悄話"}, {"author": "", "category": "其他", "id": "momo-23", "owner": "抹抹", "t": 1797852499978, "title": "再生"}, {"author": "戴伸峰", "category": "知識", "id": "momo-24", "owner": "抹抹", "t": 1797852499977, "title": "罪、罪犯與他們的產地"}, {"author": "三浦紫苑", "category": "生活", "id": "joy-01", "owner": "Joy", "t": 1797852400099, "title": "不小心就喜歡上了！"}, {"author": "", "category": "小說", "id": "joy-02", "owner": "Joy", "t": 1797852400098, "title": "營繕師異譚"}, {"author": "", "category": "心理", "id": "joy-03", "owner": "Joy", "t": 1797852400097, "title": "《努力是癮》書粉試讀"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-04", "owner": "Joy", "t": 1797852400096, "title": "住那個家的四個女人"}, {"author": "小川糸", "category": "生活", "id": "joy-05", "owner": "Joy", "t": 1797852400095, "title": "超簡單熱壓三明治"}, {"author": "八木澤里志", "category": "小說", "id": "joy-06", "owner": "Joy", "t": 1797852400094, "title": "在森崎書店的日子"}, {"author": "Katarina Bivald", "category": "小說", "id": "joy-07", "owner": "Joy", "t": 1797852400093, "title": "歡迎入住，廢柴人生旅館"}, {"author": "小川糸", "category": "小說", "id": "joy-08", "owner": "Joy", "t": 1797852400092, "title": "山茶花文具店"}, {"author": "小川糸", "category": "小說", "id": "joy-09", "owner": "Joy", "t": 1797852400091, "title": "再見了，過去的我"}, {"author": "史蒂夫·卡瓦納", "category": "小說", "id": "joy-10", "owner": "Joy", "t": 1797852400090, "title": "艾迪·弗林系列"}, {"author": "乙一", "category": "小說", "id": "joy-11", "owner": "Joy", "t": 1797852400089, "title": "白井小姐"}, {"author": "娜歐蜜·諾維克", "category": "小說", "id": "joy-12", "owner": "Joy", "t": 1797852400088, "title": "盤根之森"}, {"author": "東野圭吾", "category": "小說", "id": "joy-13", "owner": "Joy", "t": 1797852400087, "title": "流星之絆（經典回歸版）"}, {"author": "羅貫中", "category": "小說", "id": "joy-14", "owner": "Joy", "t": 1797852400086, "title": "三國演義"}, {"author": "吳承恩", "category": "小說", "id": "joy-15", "owner": "Joy", "t": 1797852400085, "title": "西遊記"}, {"author": "曹雪芹", "category": "小說", "id": "joy-16", "owner": "Joy", "t": 1797852400084, "title": "紅樓夢"}, {"author": "維特多·沙博爾夫斯基", "category": "知識", "id": "joy-17", "owner": "Joy", "t": 1797852400083, "title": "獨裁者的廚師"}, {"author": "Charlie N. Holmberg", "category": "小說", "id": "joy-18", "owner": "Joy", "t": 1797852400082, "title": "破咒師系列"}, {"author": "方丈貴惠", "category": "小說", "id": "joy-19", "owner": "Joy", "t": 1797852400081, "title": "不適合少女的完全犯罪"}, {"author": "安迪·威爾", "category": "小說", "id": "joy-20", "owner": "Joy", "t": 1797852400080, "title": "極限返航"}, {"author": "有川浩", "category": "小說", "id": "joy-21", "owner": "Joy", "t": 1797852400079, "title": "旅貓日記"}, {"author": "", "category": "小說", "id": "joy-22", "owner": "Joy", "t": 1797852400078, "title": "因為遺言暫時延後去死"}, {"author": "有川浩", "category": "小說", "id": "joy-23", "owner": "Joy", "t": 1797852400077, "title": "貓咪的最後時光"}, {"author": "", "category": "小說", "id": "joy-24", "owner": "Joy", "t": 1797852400076, "title": "Cozy Boys：居酒屋消失之謎"}, {"author": "sing N song", "category": "小說", "id": "joy-25", "owner": "Joy", "t": 1797852400075, "title": "全知讀者視角"}, {"author": "Henry H. Neff", "category": "小說", "id": "joy-26", "owner": "Joy", "t": 1797852400074, "title": "我的工作是惡魔"}, {"author": "夏川草介", "category": "小說", "id": "joy-27", "owner": "Joy", "t": 1797852400073, "title": "史賓諾莎診療室"}, {"author": "阿部智里", "category": "小說", "id": "joy-28", "owner": "Joy", "t": 1797852400072, "title": "八咫烏【四冊精華試讀本】"}, {"author": "", "category": "小說", "id": "joy-29", "owner": "Joy", "t": 1797852400071, "title": "鯨"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-30", "owner": "Joy", "t": 1797852400070, "title": "多田便利軒"}, {"author": "J.K.羅琳", "category": "小說", "id": "joy-31", "owner": "Joy", "t": 1797852400069, "title": "哈利波特（附贈書卡圖版）"}, {"author": "法蘭克·薛慶", "category": "小說", "id": "joy-32", "owner": "Joy", "t": 1797852400068, "title": "群"}, {"author": "小川糸", "category": "小說", "id": "joy-33", "owner": "Joy", "t": 1797852400067, "title": "緞帶"}, {"author": "法蘭克·薛慶", "category": "小說", "id": "joy-34", "owner": "Joy", "t": 1797852400066, "title": "海，另一個未知的宇宙"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-35", "owner": "Joy", "t": 1797852400065, "title": "沒有愛的世界"}, {"author": "山崎豐子", "category": "小說", "id": "joy-36", "owner": "Joy", "t": 1797852400064, "title": "白色巨塔（三冊合集）"}, {"author": "", "category": "小說", "id": "joy-37", "owner": "Joy", "t": 1797852400063, "title": "小偷家族"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-38", "owner": "Joy", "t": 1797852400062, "title": "你是北極星"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-39", "owner": "Joy", "t": 1797852400061, "title": "天國旅行"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-40", "owner": "Joy", "t": 1797852400060, "title": "編舟記"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-41", "owner": "Joy", "t": 1797852400059, "title": "哪啊哪啊～神去村 夜話"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-42", "owner": "Joy", "t": 1797852400058, "title": "哪啊哪啊～神去村"}, {"author": "伊坂幸太郎", "category": "小說", "id": "joy-43", "owner": "Joy", "t": 1797852400057, "title": "殺手系列三部曲（經典回歸版・蚱蜢）"}, {"author": "伊坂幸太郎", "category": "小說", "id": "joy-44", "owner": "Joy", "t": 1797852400056, "title": "殺手系列三部曲（螳螂）"}, {"author": "宮部美幸", "category": "小說", "id": "joy-45", "owner": "Joy", "t": 1797852400055, "title": "所羅門的偽證（經典回歸版）"}, {"author": "", "category": "小說", "id": "joy-46", "owner": "Joy", "t": 1797852400054, "title": "銘印之子"}, {"author": "布萊恩·麥克萊倫", "category": "小說", "id": "joy-47", "owner": "Joy", "t": 1797852400053, "title": "火藥法師1 血之諾言 試讀本"}, {"author": "塔娜·法蘭琪", "category": "小說", "id": "joy-48", "owner": "Joy", "t": 1797852400052, "title": "都柏林凶案小隊"}, {"author": "池井戶潤", "category": "小說", "id": "joy-49", "owner": "Joy", "t": 1797852400051, "title": "民王"}, {"author": "池井戶潤", "category": "小說", "id": "joy-50", "owner": "Joy", "t": 1797852400050, "title": "我們的箱根驛傳"}, {"author": "吉田修一", "category": "小說", "id": "joy-51", "owner": "Joy", "t": 1797852400049, "title": "國寶"}, {"author": "高橋由太", "category": "小說", "id": "joy-52", "owner": "Joy", "t": 1797852400048, "title": "小貓料亭營業中（3）"}, {"author": "", "category": "小說", "id": "joy-53", "owner": "Joy", "t": 1797852400047, "title": "殺死惡女1（試讀本）"}, {"author": "", "category": "小說", "id": "joy-54", "owner": "Joy", "t": 1797852400046, "title": "歌與獅子"}, {"author": "三浦紫苑", "category": "生活", "id": "joy-55", "owner": "Joy", "t": 1797852400045, "title": "就算屁股後也照睡不誤"}, {"author": "", "category": "小說", "id": "joy-56", "owner": "Joy", "t": 1797852400044, "title": "變成伯爵家的混混"}, {"author": "傑克·倫敦", "category": "小說", "id": "joy-57", "owner": "Joy", "t": 1797852400043, "title": "海狼"}, {"author": "笑獅拔劍", "category": "小說", "id": "joy-58", "owner": "Joy", "t": 1797852400042, "title": "笑獅拔劍作品試閱"}, {"author": "Barbara Demick", "category": "知識", "id": "joy-59", "owner": "Joy", "t": 1797852400041, "title": "吃佛"}, {"author": "", "category": "小說", "id": "joy-60", "owner": "Joy", "t": 1797852400040, "title": "男配角罷工後會發生的事"}, {"author": "米澤穗信", "category": "小說", "id": "joy-61", "owner": "Joy", "t": 1797852400039, "title": "米澤屋書店"}, {"author": "", "category": "小說", "id": "joy-62", "owner": "Joy", "t": 1797852400038, "title": "我的完美葬禮"}, {"author": "三浦紫苑", "category": "小說", "id": "joy-63", "owner": "Joy", "t": 1797852400037, "title": "強風吹拂（二版）"}, {"author": "葉真中顯", "category": "小說", "id": "joy-64", "owner": "Joy", "t": 1797852400036, "title": "絕叫"}, {"author": "", "category": "小說", "id": "joy-65", "owner": "Joy", "t": 1797852400035, "title": "重生使用說明書"}, {"author": "", "category": "小說", "id": "joy-66", "owner": "Joy", "t": 1797852400034, "title": "滅亡後的世界"}, {"author": "艾莉芙·夏法克", "category": "小說", "id": "joy-67", "owner": "Joy", "t": 1797852400033, "title": "建築師的學徒"}, {"author": "", "category": "小說", "id": "joy-68", "owner": "Joy", "t": 1797852400032, "title": "殺死惡女"}, {"author": "傑克·倫敦", "category": "小說", "id": "joy-69", "owner": "Joy", "t": 1797852400031, "title": "野性的呼喚"}, {"author": "傑克·倫敦", "category": "小說", "id": "joy-70", "owner": "Joy", "t": 1797852400030, "title": "白牙"}, {"author": "", "category": "小說", "id": "joy-71", "owner": "Joy", "t": 1797852400029, "title": "PUZZLE"}, {"author": "布蘭特·威克斯", "category": "小說", "id": "joy-72", "owner": "Joy", "t": 1797852400028, "title": "馭光者（1）黑稜鏡 試讀本"}, {"author": "布萊恩·斯塔夫利", "category": "小說", "id": "joy-73", "owner": "Joy", "t": 1797852400027, "title": "未成形的王座：帝王之刃 試讀本"}];
-function load(){try{const v=localStorage.getItem("books");if(v)return JSON.parse(v)}catch(e){}return SEED.slice()}
-function save(){try{localStorage.setItem("books",JSON.stringify(books))}catch(e){}}
-local=true;books=load();render();
+$("q").oninput=render;
+addEventListener("hashchange",()=>{close();$("q").value="";editing=false;render();$("scroll").scrollTop=0});
+function load(){try{const v=localStorage.getItem(KEY);if(v)return JSON.parse(v)}catch(e){}return SEED.slice()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(books))}catch(e){}}
+render();
+(async()=>{
+ if(SEED){local=true;books=load();render();return}
+ try{db=await claude.use("db");sample=await claude.use("sample")}catch(e){}
+ if(!db){render();return}
+ db.collection("books").onSnapshot(s=>{books=s.docs.map(d=>d.data());render()},()=>{render()})})();
 </script></body></html>
